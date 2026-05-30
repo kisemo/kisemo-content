@@ -1,0 +1,101 @@
+{
+  "id": "bot-allow",
+  "category": "crawler",
+  "name": "Bot-Allow (robots.txt)",
+  "status": "etabliert",
+  "effectiveness": "very_high",
+  "adoption": 0.78,
+  "adoption_label": "weit verbreitet, aber oft mit Lücken",
+  "description": "Explizites Allow für ClaudeBot, GPTBot, PerplexityBot, Google-Extended und weitere LLM-Crawler in der robots.txt. Voraussetzung für jede Sichtbarkeit in LLM-Antworten — wer hier blockt, ist nicht zitierbar.",
+  "long_description": "Jeder LLM-Anbieter dokumentiert seine Crawler offen: GPTBot (OpenAI für ChatGPT-Training), OAI-SearchBot (ChatGPT-Search), ClaudeBot (Anthropic), Claude-User + Claude-SearchBot, PerplexityBot, Perplexity-User, Google-Extended (Gemini & AI Overviews), CCBot (Common Crawl). 'Nicht erwähnt in robots.txt' ist nicht dasselbe wie 'Allow' — manche Bots interpretieren das Fehlen als Erlaubnis, andere als Disallow. Sicher ist nur explizit.",
+  "implementation": {
+    "difficulty": "trivial",
+    "time_estimate": "15 Min",
+    "steps": [
+      "robots.txt im Site-Root prüfen — gibt's überhaupt eine?",
+      "Jeden relevanten Bot explizit allowen (siehe code_example)",
+      "Optional: Crawl-Delay setzen wenn Server unter Last",
+      "Server-Log-Monitoring: kommen die Bots wirklich?"
+    ],
+    "code_example": "User-agent: GPTBot\nAllow: /\n\nUser-agent: OAI-SearchBot\nAllow: /\n\nUser-agent: ChatGPT-User\nAllow: /\n\nUser-agent: ClaudeBot\nAllow: /\n\nUser-agent: Claude-User\nAllow: /\n\nUser-agent: Claude-SearchBot\nAllow: /\n\nUser-agent: PerplexityBot\nAllow: /\n\nUser-agent: Perplexity-User\nAllow: /\n\nUser-agent: Google-Extended\nAllow: /\n\nUser-agent: CCBot\nAllow: /\n\nSitemap: https://example.com/sitemap.xml"
+  },
+  "sources": [
+    {
+      "url": "https://platform.openai.com/docs/bots",
+      "title": "OpenAI · Bots-Dokumentation",
+      "publisher": "OpenAI",
+      "summary": "Offizielle Doku der Crawler GPTBot, OAI-SearchBot und ChatGPT-User mit User-Agent-Strings und IP-Ranges."
+    },
+    {
+      "url": "https://docs.anthropic.com/en/docs/agents-and-tools/web-search-tool",
+      "title": "Anthropic · Crawler-Dokumentation (ClaudeBot)",
+      "publisher": "Anthropic",
+      "summary": "Offizielle Dokumentation des Anthropic-Crawlers ClaudeBot inkl. User-Agent, Verhalten und Opt-Out."
+    },
+    {
+      "url": "https://blog.google/technology/ai/an-update-on-web-publisher-controls/",
+      "title": "Google · Web Publisher Controls für Google-Extended",
+      "publisher": "Google",
+      "date": "2023-09",
+      "summary": "Ankündigung und Spezifikation des Google-Extended User-Agents — trennt Gemini-Training vom regulären Googlebot."
+    },
+    {
+      "url": "https://docs.perplexity.ai/guides/bots",
+      "title": "Perplexity · Bot Documentation",
+      "publisher": "Perplexity",
+      "summary": "Perplexity-Bots PerplexityBot und Perplexity-User mit User-Agent-Strings und Verhalten."
+    },
+    {
+      "url": "https://radar.cloudflare.com/bots",
+      "title": "Cloudflare Radar · Bot Index",
+      "publisher": "Cloudflare",
+      "summary": "Aktuelle Verifizierte-Bots-Liste mit AI-Crawler-Kategorisierung."
+    }
+  ],
+  "audit": {
+    "type": "robots_txt",
+    "params": {
+      "required_bots": [
+        "GPTBot",
+        "OAI-SearchBot",
+        "ChatGPT-User",
+        "ClaudeBot",
+        "Claude-User",
+        "Claude-SearchBot",
+        "PerplexityBot",
+        "Perplexity-User",
+        "Google-Extended",
+        "CCBot"
+      ],
+      "blocked_bots_fail": true,
+      "missing_counts_as": "neutral"
+    },
+    "passed_when": "Alle required_bots explizit Allow oder keine Bot ist explizit Disallow"
+  },
+  "score_contribution": 10,
+  "action_for_client": {
+    "title": "robots.txt um KI-Bot-Allow ergänzen",
+    "difficulty": "trivial",
+    "time_estimate": "15 Min",
+    "impact_score": 10,
+    "steps": [
+      "Aktuelle robots.txt prüfen unter deinedomain.de/robots.txt",
+      "Code-Snippet aus dem Parameter kopieren und ergänzen",
+      "Deprecated Bots (anthropic-ai) entfernen",
+      "Erreichbarkeit testen, dann Server-Logs prüfen ob Bots crawlen"
+    ],
+    "external_guide_url": "https://kisemo.com/knowledge/bot-allow"
+  },
+  "last_updated": "2026-05-30",
+  "version": 1,
+  "score_history": [
+    {
+      "month": "2026-05",
+      "score_contribution": 10,
+      "status": "etabliert",
+      "effectiveness": "very_high",
+      "reason": "Initial-Snapshot beim Launch von kisemo-content v1.0 (migriert aus 420sge.com)",
+      "adoption": 0.78
+    }
+  ]
+}

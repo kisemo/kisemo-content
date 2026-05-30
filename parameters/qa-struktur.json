@@ -1,0 +1,79 @@
+{
+  "id": "qa-struktur",
+  "category": "content",
+  "name": "Q&A-Struktur (echte User-Fragen als H2)",
+  "status": "etabliert",
+  "effectiveness": "high",
+  "adoption": 0.41,
+  "adoption_label": "in SEO-Profi-Content verbreitet",
+  "description": "Echte User-Fragen als H2-Überschriften mit knapper Antwort darunter. AlsoAsked/People-Also-Ask als Quelle. AI Overviews bevorzugen dieses Format messbar.",
+  "long_description": "Statt SEO-Phrasen als H2 ('Die wichtigsten Gründe für XYZ'), schreibe echte Frage-Sätze die User auch tippen würden ('Was kostet ein GEO-Audit?', 'Wie lange dauert eine Wikidata-Anlage?'). Direkt darunter: 1-3 Sätze Antwort, danach Tiefen-Content. Dieses Format ist optimal für Featured Snippets, People-Also-Ask und vor allem AI Overviews / ChatGPT-Antworten.",
+  "implementation": {
+    "difficulty": "medium",
+    "time_estimate": "3-5h pro Page (Content-Refactor)",
+    "steps": [
+      "User-Fragen recherchieren (Google PAA, AlsoAsked, Reddit)",
+      "Pro Page: 4-8 echte Fragen als H2 strukturieren",
+      "Direkt unter jeder H2: 1-3 Sätze Antwort (knapp, zitierfähig)",
+      "Darunter: Vertiefung mit Beispielen, Code, Tabellen",
+      "Optional: FAQ-Schema dazu (siehe faq-schema)"
+    ],
+    "code_example": "<h2>Was ist Generative Engine Optimization?</h2>\n<p>Generative Engine Optimization (GEO) ist die Disziplin, Inhalte für LLM-Antworten in ChatGPT, Claude, Perplexity und Google AI Overviews zu strukturieren. Sie umfasst Crawler-Erlaubnis, strukturierte Daten und Authority-Signale.</p>\n\n<p>Im Unterschied zu klassischem SEO ...</p>"
+  },
+  "sources": [
+    {
+      "url": "https://searchengineland.com/people-also-ask-research-291085",
+      "title": "Search Engine Land · People Also Ask Research",
+      "publisher": "Search Engine Land",
+      "summary": "Wie PAA-Boxen mit LLM-Antwortmustern korrelieren."
+    },
+    {
+      "url": "https://alsoasked.com/",
+      "title": "AlsoAsked · PAA Research Tool",
+      "publisher": "AlsoAsked",
+      "summary": "Tool zur Recherche echter User-Fragen aus People-Also-Ask."
+    },
+    {
+      "url": "https://ipullrank.com/the-ultimate-guide-to-ai-search-and-generative-engine-optimization",
+      "title": "iPullRank · GEO Guide (Q&A-Patterns)",
+      "publisher": "Mike King (iPullRank)",
+      "summary": "Q&A-Struktur als zentrales Format-Pattern für AI Overviews."
+    }
+  ],
+  "audit": {
+    "type": "dom_selector",
+    "params": {
+      "selector": "h2",
+      "min_question_h2_ratio": 0.4,
+      "question_pattern": "(\\?|wie|was|warum|wo|wann|wer|welche|worin)",
+      "case_insensitive": true
+    },
+    "passed_when": "Mindestens 40% der H2 enden auf ? oder beginnen mit Frage-Wort"
+  },
+  "score_contribution": 7,
+  "action_for_client": {
+    "title": "Q&A-Struktur auf Authority-Pages",
+    "difficulty": "medium",
+    "time_estimate": "3-5h pro Page",
+    "impact_score": 7,
+    "steps": [
+      "AlsoAsked/Google PAA für Kern-Themen abfragen",
+      "Pro Authority-Page 4-8 echte User-Fragen als H2",
+      "Knappe Antworten (1-3 Sätze) direkt unter H2",
+      "Optional: FAQ-Schema ergänzen"
+    ],
+    "external_guide_url": "https://kisemo.com/knowledge/qa-struktur"
+  },
+  "last_updated": "2026-05-30",
+  "version": 1,
+  "score_history": [
+    {
+      "month": "2026-05",
+      "score_contribution": 7,
+      "status": "etabliert",
+      "effectiveness": "high",
+      "reason": "Initial-Snapshot beim Launch von kisemo-content v1.0 (migriert aus 420sge.com)",
+      "adoption": 0.41
+    }
+  ]
+}

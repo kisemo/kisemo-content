@@ -1,0 +1,84 @@
+{
+  "id": "llms-txt",
+  "category": "crawler",
+  "name": "llms.txt",
+  "status": "experimentell",
+  "effectiveness": "medium",
+  "adoption": 0.1,
+  "adoption_label": "Top-Sites, Tendenz steigend",
+  "description": "Eine im Site-Root abgelegte Markdown-Datei, die LLMs eine kuratierte Inhalts-Übersicht liefert. Vorgeschlagen 2024 von Jeremy Howard (Answer.AI). Kein offizieller Bot-Support, aber wachsende Adoption.",
+  "long_description": "llms.txt ist eine im Site-Root abgelegte Markdown-Datei mit menschlich lesbarem Format: H1 = Site-Name, Blockquote als Kurz-Pitch, dann H2-Sektionen mit kuratierten Links zu Kern-Pages. Unterschied zu robots.txt/sitemap.xml: kuratiert + maschinenlesbar + Pitch. Aktuell kein offizieller Bot-Support bei OpenAI/Anthropic/Perplexity/Google. Niedriger Aufwand, Upside wenn Standard sich durchsetzt.",
+  "implementation": {
+    "difficulty": "easy",
+    "time_estimate": "30 Min",
+    "steps": [
+      "Datei llms.txt im Web-Root anlegen (neben robots.txt)",
+      "Mit H1 = Site-Name starten, dann Blockquote als Kurz-Pitch",
+      "Hauptbereich: H2-Sektionen mit kuratierten Links zu Kern-Pages",
+      "Optional llms-full.txt für ausführliche Variante",
+      "Bei jedem größeren Content-Update aktualisieren"
+    ],
+    "code_example": "# Mein Site-Name\n\n> Eine 1-2-Satz-Beschreibung, was die Site ist\n> und wer das Zielpublikum ist.\n\n## Hauptinhalte\n\n- [Über uns](/ueber/): Wer wir sind\n- [Services](/services/): Was wir machen\n- [Blog](/blog/): Aktuelle Themen\n\n## Optional\n\n- [Docs](/docs/): Technische Doku\n- [Pricing](/pricing/): Preise"
+  },
+  "sources": [
+    {
+      "url": "https://llmstxt.org/",
+      "title": "llmstxt.org — Offizielle Spezifikation",
+      "publisher": "Jeremy Howard, Answer.AI",
+      "date": "2024-09",
+      "summary": "Original-Vorschlag mit vollständiger Spezifikation, Beispiel-Dateien und FAQs."
+    },
+    {
+      "url": "https://github.com/AnswerDotAI/llms-txt",
+      "title": "AnswerDotAI/llms-txt — Referenz-Implementierung",
+      "publisher": "Answer.AI",
+      "summary": "GitHub-Repo mit Referenz-Implementierung, Tooling für Generierung aus Sitemaps und Liste adoptierender Sites."
+    },
+    {
+      "url": "https://www.searchenginejournal.com/llms-txt-what-it-is-and-why-its-not-an-ai-version-of-robots-txt/523627/",
+      "title": "Search Engine Journal — Erklärartikel & Einordnung",
+      "publisher": "Search Engine Journal",
+      "date": "2024",
+      "summary": "Branchen-Einschätzung: warum llms.txt nicht das robots.txt für AI ist, sondern ein eigener Standard mit eigenem Zweck."
+    }
+  ],
+  "audit": {
+    "type": "http_check",
+    "params": {
+      "path": "/llms.txt",
+      "expect_status": 200,
+      "body_contains_one_of": [
+        "# ",
+        "## "
+      ],
+      "min_body_size": 50
+    },
+    "passed_when": "Datei erreichbar mit HTTP 200, beginnt mit Markdown-Headern, mindestens 50 Bytes"
+  },
+  "score_contribution": 2,
+  "action_for_client": {
+    "title": "llms.txt anlegen",
+    "difficulty": "easy",
+    "time_estimate": "30 Min",
+    "impact_score": 2,
+    "steps": [
+      "Hauptinhalte deiner Site identifizieren (5-10 Kern-Pages)",
+      "Markdown-Template ausfüllen (siehe code_example)",
+      "Als llms.txt im Webroot ablegen",
+      "Erreichbarkeit testen: deinedomain.de/llms.txt"
+    ],
+    "external_guide_url": "https://kisemo.com/knowledge/llms-txt"
+  },
+  "last_updated": "2026-05-30",
+  "version": 1,
+  "score_history": [
+    {
+      "month": "2026-05",
+      "score_contribution": 2,
+      "status": "experimentell",
+      "effectiveness": "medium",
+      "reason": "Initial-Snapshot beim Launch von kisemo-content v1.0 (migriert aus 420sge.com)",
+      "adoption": 0.1
+    }
+  ]
+}

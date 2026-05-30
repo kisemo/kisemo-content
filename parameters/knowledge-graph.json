@@ -1,0 +1,89 @@
+{
+  "id": "knowledge-graph",
+  "category": "authority",
+  "name": "Google Knowledge Graph Panel",
+  "status": "etabliert",
+  "effectiveness": "very_high",
+  "adoption": 0.05,
+  "adoption_label": "sehr selten bei KMU",
+  "description": "Sichtbarer Google-Knowledge-Panel-Eintrag = Entity ist als 'real' anerkannt. Voraussetzung: Wikidata + konsistente sameAs-Verknüpfungen + nennenswerte externe Sichtbarkeit.",
+  "long_description": "Das Knowledge-Panel auf der rechten Seite einer Google-Suche ist der ultimative Trust-Signal: Google sagt 'diese Entity existiert wirklich'. Folgeeffekt: Knowledge-Graph-Daten fließen in alle Google-Produkte (Gemini, AI Overviews, Search). Voraussetzungen: (a) Wikidata-Item, (b) konsistente sameAs-Verknüpfungen über alle Profile, (c) ausreichend externe Erwähnungen (Presse, Branchenbücher), (d) Crawl-fähige strukturierte Daten auf der eigenen Domain.",
+  "implementation": {
+    "difficulty": "hard",
+    "time_estimate": "Wochen-Monate (organisches Wachstum)",
+    "steps": [
+      "Wikidata-Item zuerst (siehe Parameter wikidata)",
+      "Organization-Schema auf der eigenen Domain mit sameAs zu allen Profilen",
+      "LinkedIn-Company, Crunchbase, BrandFetch konsistent pflegen",
+      "Branchen-Verzeichnisse (G2, Capterra, etc.) gepflegt halten",
+      "Press-Releases mit Schema-Strukturierung",
+      "Geduld: Knowledge-Panel erscheint oft erst nach 3-6 Monaten",
+      "Wenn Panel erscheint: über search.google.com/knowledge-panel Owner-Claim",
+      "Über Owner-Claim eigene Bilder, Beschreibung, Profile pflegen"
+    ]
+  },
+  "sources": [
+    {
+      "url": "https://support.google.com/business/answer/9851226",
+      "title": "Google · Verify a knowledge panel claim",
+      "publisher": "Google",
+      "summary": "Offizielle Anleitung zum Owner-Claim eines bestehenden Knowledge-Panels."
+    },
+    {
+      "url": "https://kalicube.com/research/google-knowledge-panel-research/",
+      "title": "Kalicube · Google Knowledge Panel Research",
+      "publisher": "Kalicube (Jason Barnard)",
+      "summary": "Umfassende Forschung zu Triggern und Voraussetzungen für Knowledge-Panels."
+    },
+    {
+      "url": "https://www.searchenginejournal.com/google-knowledge-panel/",
+      "title": "Search Engine Journal · Knowledge Panel Guide",
+      "publisher": "Search Engine Journal",
+      "summary": "Praxisorientierter Guide zur Beeinflussung des Knowledge-Panels."
+    }
+  ],
+  "audit": {
+    "type": "knowledge_graph",
+    "params": {
+      "lookup_via": "Google Knowledge Graph Search API",
+      "queries": [
+        "brand_name",
+        "brand_name + domain"
+      ],
+      "result_type": [
+        "Organization",
+        "Corporation",
+        "LocalBusiness",
+        "Person"
+      ]
+    },
+    "passed_when": "Google KG API gibt für Brand-Name + Domain Treffer mit @type Organization/Corp/LocalBusiness zurück"
+  },
+  "score_contribution": 20,
+  "action_for_client": {
+    "title": "Knowledge-Graph-Panel anstreben",
+    "difficulty": "hard",
+    "time_estimate": "Wochen-Monate organisch",
+    "impact_score": 20,
+    "steps": [
+      "Voraussetzung: Wikidata-Item (siehe wikidata)",
+      "Organization-Schema mit konsistenten sameAs-Links",
+      "Alle Profile (LinkedIn, Crunchbase, G2, etc.) gepflegt",
+      "Presse-Erwähnungen mit Schema-Strukturierung",
+      "Bei Panel-Auftauchen: Owner-Claim einrichten"
+    ],
+    "external_guide_url": "https://kisemo.com/knowledge/knowledge-graph"
+  },
+  "last_updated": "2026-05-30",
+  "version": 1,
+  "score_history": [
+    {
+      "month": "2026-05",
+      "score_contribution": 20,
+      "status": "etabliert",
+      "effectiveness": "very_high",
+      "reason": "Initial-Snapshot beim Launch von kisemo-content v1.0 (migriert aus 420sge.com)",
+      "adoption": 0.05
+    }
+  ]
+}

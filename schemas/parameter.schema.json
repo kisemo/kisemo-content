@@ -1,0 +1,92 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://kisemo.com/schemas/parameter.schema.json",
+  "title": "Kisemo GEO Parameter",
+  "type": "object",
+  "required": ["id", "category", "name", "status", "effectiveness", "description", "sources", "audit", "score_contribution", "action_for_client", "last_updated", "version"],
+  "properties": {
+    "id":            { "type": "string", "pattern": "^[a-z0-9-]+$" },
+    "category":      { "type": "string", "enum": ["crawler", "markup", "content", "authority", "citation", "adversarial"] },
+    "name":          { "type": "string", "minLength": 2 },
+    "status":        { "type": "string", "enum": ["etabliert", "experimentell", "spekulativ", "archiviert"] },
+    "effectiveness": { "type": "string", "enum": ["very_high", "high", "medium", "low", "unmeasured"] },
+    "adoption":      { "type": "number", "minimum": 0, "maximum": 1 },
+    "adoption_label":{ "type": "string" },
+    "description":   { "type": "string", "minLength": 30 },
+    "long_description": { "type": "string" },
+    "implementation": {
+      "type": "object",
+      "properties": {
+        "difficulty":    { "type": "string", "enum": ["trivial", "easy", "medium", "hard"] },
+        "time_estimate": { "type": "string" },
+        "steps":         { "type": "array", "items": { "type": "string" } },
+        "code_example":  { "type": "string" }
+      }
+    },
+    "sources": {
+      "type": "array",
+      "minItems": 3,
+      "items": {
+        "type": "object",
+        "required": ["url", "title"],
+        "properties": {
+          "url":         { "type": "string", "format": "uri" },
+          "title":       { "type": "string" },
+          "publisher":   { "type": "string" },
+          "date":        { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}(-[0-9]{2})?$" },
+          "summary":     { "type": "string" }
+        }
+      }
+    },
+    "audit": {
+      "type": "object",
+      "required": ["type"],
+      "properties": {
+        "type": {
+          "type": "string",
+          "enum": [
+            "http_check", "robots_txt", "json_ld", "meta_tag",
+            "regex_match", "dom_selector", "wikidata_lookup",
+            "knowledge_graph", "external_api", "manual_only"
+          ]
+        },
+        "params":      { "type": "object" },
+        "passed_when": { "type": "string" }
+      }
+    },
+    "score_contribution": { "type": "integer", "minimum": 0, "maximum": 30 },
+    "action_for_client": {
+      "type": "object",
+      "required": ["title", "difficulty", "steps"],
+      "properties": {
+        "title":              { "type": "string" },
+        "difficulty":         { "type": "string", "enum": ["trivial", "easy", "medium", "hard"] },
+        "time_estimate":      { "type": "string" },
+        "impact_score":       { "type": "integer" },
+        "steps":              { "type": "array", "items": { "type": "string" } },
+        "external_guide_url": { "type": "string", "format": "uri" }
+      }
+    },
+    "last_updated":  { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+    "version":       { "type": "integer", "minimum": 1 },
+    "score_history": {
+      "type": "array",
+      "description": "Monatliche Snapshots der Score- und Status-Bewertung. Wird beim Monats-Review (1. des Monats) ergänzt. Detail-Seite auf kisemo.com rendert daraus das Liniendiagramm.",
+      "items": {
+        "type": "object",
+        "required": ["month", "score_contribution", "status", "effectiveness"],
+        "properties": {
+          "month":              { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}$" },
+          "score_contribution": { "type": "integer", "minimum": 0, "maximum": 30 },
+          "status":             { "type": "string", "enum": ["etabliert","experimentell","spekulativ","archiviert"] },
+          "effectiveness":      { "type": "string", "enum": ["very_high","high","medium","low","unmeasured"] },
+          "adoption":           { "type": "number", "minimum": 0, "maximum": 1 },
+          "reason":             { "type": "string", "description": "Begründung des Monats-Reviews bei Änderung" }
+        }
+      }
+    },
+    "archived":      { "type": "boolean" },
+    "archived_at":   { "type": "string" },
+    "archived_reason": { "type": "string" }
+  }
+}

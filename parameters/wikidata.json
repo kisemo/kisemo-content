@@ -1,0 +1,82 @@
+{
+  "id": "wikidata",
+  "category": "authority",
+  "name": "Wikidata-Eintrag",
+  "status": "etabliert",
+  "effectiveness": "very_high",
+  "adoption": 0.03,
+  "adoption_label": "massiv unterausgenutzt (KMU)",
+  "description": "Strukturierte Entity-Definition als Knoten im offenen Knowledge-Graph. Wird als Trainings-Quelle aller großen LLMs genutzt — günstigster und ehrlichster Authority-Hebel überhaupt.",
+  "long_description": "Wikidata ist die strukturierte, maschinenlesbare Schwester von Wikipedia. Jeder Eintrag hat eine eindeutige Q-ID, mehrsprachige Labels, Beschreibungen, Aliases und Properties die Beziehungen zu anderen Items beschreiben. Praktisch alle großen LLMs nutzen Wikidata als Trainings-Quelle (Common Crawl, Open WebText, Wikipedia-Dumps enthalten Wikidata-IDs als Anker). Auch Googles Knowledge Graph greift direkt auf Wikidata zurück. Hürde: Relevanz-Schwelle — Items für unbekannte KMUs werden gelöscht. Erfolg braucht: 2-3 unabhängige Presse-Erwähnungen, sauber strukturierte Erst-Anlage.",
+  "implementation": {
+    "difficulty": "medium",
+    "time_estimate": "2-4h aktive Arbeit + 2 Wochen Wartezeit",
+    "steps": [
+      "Wikidata-Account anlegen, ein paar bestehende Items editieren (Reputation aufbauen)",
+      "Externe Quellen sammeln: mindestens 2-3 unabhängige Presse-Erwähnungen oder Fachartikel",
+      "Item anlegen: Label, Beschreibung, 'instance of' (Organisation/Person/etc.)",
+      "Properties füllen: gegründet, gegründet von, Hauptsitz, offizielle Website, Logo",
+      "Externe Identifier verknüpfen: ISIN, ORCID, LinkedIn-ID, etc.",
+      "Auf der eigenen Site Schema-sameAs zum Wikidata-Item setzen — schließt den Kreis"
+    ]
+  },
+  "sources": [
+    {
+      "url": "https://www.wikidata.org/wiki/Wikidata:Introduction",
+      "title": "Wikidata · Introduction & Tutorial",
+      "publisher": "Wikidata Community",
+      "summary": "Offizielle Einführung mit Konzept-Erklärung, Best-Practices, Relevanz-Kriterien und Schritt-für-Schritt-Anleitung."
+    },
+    {
+      "url": "https://wordlift.io/blog/en/wikidata-seo/",
+      "title": "WordLift · Wikidata für SEO/GEO",
+      "publisher": "WordLift (Andrea Volpini)",
+      "summary": "Praxis-Guide wie Wikidata-Einträge konkret SEO und LLM-Sichtbarkeit erhöhen, mit Case-Studies."
+    },
+    {
+      "url": "https://developers.google.com/knowledge-graph",
+      "title": "Google · Knowledge Graph Search API",
+      "publisher": "Google",
+      "summary": "Google bestätigt offiziell die Nutzung von Wikidata als Quell-Daten für seinen Knowledge Graph."
+    }
+  ],
+  "audit": {
+    "type": "wikidata_lookup",
+    "params": {
+      "search_terms": [
+        "brand_name",
+        "domain_without_tld"
+      ],
+      "match_via": "official_website_property_P856_or_sameAs",
+      "min_statements": 5
+    },
+    "passed_when": "Wikidata-Item existiert mit P856 (official website) oder sameAs zum Client-Domain UND ≥5 statements"
+  },
+  "score_contribution": 25,
+  "action_for_client": {
+    "title": "Wikidata-Eintrag anlegen",
+    "difficulty": "medium",
+    "time_estimate": "2-4h aktive Arbeit + 2 Wochen Wartezeit",
+    "impact_score": 25,
+    "steps": [
+      "Quellen sammeln: 2-3 Presse-Erwähnungen oder Fachartikel",
+      "Wikidata-Account: ein paar bestehende Items editieren (Reputation)",
+      "Item anlegen via Special:NewItem",
+      "Properties füllen, sameAs-Links pflegen",
+      "Auf eigener Site sameAs zum Wikidata-Item setzen"
+    ],
+    "external_guide_url": "https://kisemo.com/knowledge/wikidata"
+  },
+  "last_updated": "2026-05-30",
+  "version": 1,
+  "score_history": [
+    {
+      "month": "2026-05",
+      "score_contribution": 25,
+      "status": "etabliert",
+      "effectiveness": "very_high",
+      "reason": "Initial-Snapshot beim Launch von kisemo-content v1.0 (migriert aus 420sge.com)",
+      "adoption": 0.03
+    }
+  ]
+}

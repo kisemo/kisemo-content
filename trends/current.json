@@ -1,0 +1,27 @@
+{
+  "valid_from": "2026-05-30",
+  "valid_to": "2026-06-30",
+  "trends": [
+    {
+      "id": "google-aio-citation-shift",
+      "title": "Google AI Overview verschiebt Citations stärker zu autoritätsstarken Domains",
+      "summary": "Mai 2026: AIO zeigt zunehmend weniger Long-Tail-Quellen, dafür mehr Top-200-Domains. Wer keine Authority hat (Wikidata, KG, Sub-Org), verliert Sichtbarkeit.",
+      "impact": "high",
+      "related_parameters": ["wikidata", "knowledge-graph", "author-entity"]
+    },
+    {
+      "id": "perplexity-sonar-pro-launch",
+      "title": "Perplexity Sonar Pro liefert deutlich häufiger Multi-Source-Citations",
+      "summary": "Sonar Pro vs. Sonar: durchschnittlich 4.2 vs. 2.1 Citations pro Antwort. Wer hier nicht zitiert wird, ist im Sonar-Pro-Layer unsichtbar.",
+      "impact": "medium",
+      "related_parameters": ["citation-hooks", "date-stamping"]
+    },
+    {
+      "id": "llms-txt-adoption-tipping",
+      "title": "llms.txt erreicht 10% Adoption bei Top-Sites — vor Kipppunkt?",
+      "summary": "Adoption hat sich seit Q4/25 verdreifacht. Noch kein offizieller Bot-Support, aber Trajectory deutet auf Standard-Werdung in 2027 hin.",
+      "impact": "medium",
+      "related_parameters": ["llms-txt"]
+    }
+  ]
+}

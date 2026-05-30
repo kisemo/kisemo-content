@@ -1,0 +1,92 @@
+{
+  "id": "article-schema",
+  "category": "markup",
+  "name": "Article-Schema (JSON-LD)",
+  "status": "etabliert",
+  "effectiveness": "high",
+  "adoption": 0.78,
+  "adoption_label": "etabliert seit ~2014",
+  "description": "Schema.org Article als JSON-LD im HTML-Head. Pflicht-Hygiene für jede Authority-Seite und Voraussetzung für strukturiertes LLM-Verständnis.",
+  "long_description": "Schema.org ist ein gemeinschaftliches Vokabular von Google, Microsoft, Yahoo und Yandex. JSON-LD ist die empfohlene Syntax. Für Artikel-Content ist @type: Article (oder spezifischer NewsArticle / BlogPosting) der Standard. Pflicht-Felder: headline, author, datePublished, image, publisher. Wirkung doppelt: bei Google Voraussetzung für Rich Results und Discover, bei LLMs der wichtigste Anker für strukturiertes Verständnis.",
+  "implementation": {
+    "difficulty": "easy",
+    "time_estimate": "1-2h pro Page-Typ",
+    "steps": [
+      "JSON-LD-Block im <head> einbauen (nicht Microdata oder RDFa)",
+      "Pflicht-Felder vollständig befüllen (Validator prüfen)",
+      "Author als verlinkte Person-Entity mit sameAs-Links zu Wikidata/LinkedIn",
+      "Publisher als Organization-Entity mit Logo und URL",
+      "Bei WordPress: Yoast SEO oder Rank Math erledigen 80% automatisch",
+      "Mit Google Rich Results Test + Schema.org Validator gegenprüfen"
+    ],
+    "code_example": "{\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"Article\",\n  \"headline\": \"Dein Titel\",\n  \"author\": {\n    \"@type\": \"Person\",\n    \"name\": \"Vorname Nachname\",\n    \"url\": \"https://author.com\"\n  },\n  \"datePublished\": \"2026-05-30\",\n  \"dateModified\": \"2026-05-30\",\n  \"publisher\": {\n    \"@type\": \"Organization\",\n    \"name\": \"Lembke & Tegtmeier GbR\"\n  }\n}"
+  },
+  "sources": [
+    {
+      "url": "https://schema.org/Article",
+      "title": "Schema.org · Article-Spezifikation",
+      "publisher": "W3C Schema.org",
+      "summary": "Vollständige Property-Liste, Subtypen (NewsArticle, BlogPosting, etc.) und offizielle Beispiele."
+    },
+    {
+      "url": "https://developers.google.com/search/docs/appearance/structured-data/article",
+      "title": "Google Search Central · Article structured data",
+      "publisher": "Google",
+      "summary": "Welche Properties Pflicht sind, welche empfohlen, und welche Rich Results dadurch ausgelöst werden."
+    },
+    {
+      "url": "https://moz.com/learn/seo/schema-structured-data",
+      "title": "Moz · Schema Beginner's Guide",
+      "publisher": "Moz",
+      "summary": "Praxisorientierter Einstieg mit Code-Beispielen, häufigen Fehlern und Zusammenhang Schema/SEO/LLM."
+    }
+  ],
+  "audit": {
+    "type": "json_ld",
+    "params": {
+      "expected_types": [
+        "Article",
+        "NewsArticle",
+        "BlogPosting",
+        "TechArticle"
+      ],
+      "required_properties": [
+        "headline",
+        "author",
+        "datePublished",
+        "publisher"
+      ],
+      "check_on_pages": [
+        "/",
+        "first_blog_post"
+      ]
+    },
+    "passed_when": "Mindestens ein Article/NewsArticle/BlogPosting JSON-LD mit allen required_properties"
+  },
+  "score_contribution": 8,
+  "action_for_client": {
+    "title": "Article-Schema auf allen Authority-Seiten",
+    "difficulty": "easy",
+    "time_estimate": "2-4h initial",
+    "impact_score": 8,
+    "steps": [
+      "Plugin nutzen (Yoast/Rank Math/Schema App) wenn WordPress",
+      "Author-Block mit verlinkter Person-Entity ergänzen",
+      "Publisher als Organization-Entity",
+      "Pro Page-Typ einmal mit Google Rich Results Test prüfen"
+    ],
+    "external_guide_url": "https://kisemo.com/knowledge/article-schema"
+  },
+  "last_updated": "2026-05-30",
+  "version": 1,
+  "score_history": [
+    {
+      "month": "2026-05",
+      "score_contribution": 8,
+      "status": "etabliert",
+      "effectiveness": "high",
+      "reason": "Initial-Snapshot beim Launch von kisemo-content v1.0 (migriert aus 420sge.com)",
+      "adoption": 0.78
+    }
+  ]
+}

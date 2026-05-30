@@ -1,0 +1,92 @@
+{
+  "id": "citation-hooks",
+  "category": "citation",
+  "name": "Citation-Hooks (originale Daten/Zahlen)",
+  "status": "experimentell",
+  "effectiveness": "high",
+  "adoption": 0.12,
+  "adoption_label": "stark wachsend bei AEO-Profis",
+  "description": "Eigene Daten-Aussagen, Statistiken, Mini-Studien. LLMs zitieren bevorzugt Quellen mit konkreten Zahlen — die generische Definition macht jeder.",
+  "long_description": "Citation-Hooks sind eigenständige, zitierfähige Daten-Aussagen: '78% aller Top-1000-Sites haben Article-Schema implementiert (Studie XY, 2026)', 'In unseren Audits sehen wir bei KMU nur 3% Wikidata-Adoption'. Solche Aussagen sind LLM-Magneten: leichter zitierbar als allgemeine Erklärungen, statistisch greifbar, oft zur Antwort-Stützung gebraucht. Idealfall: kombiniert mit Tabelle, Quelle, Datum.",
+  "implementation": {
+    "difficulty": "medium",
+    "time_estimate": "ongoing — pro Beitrag 1-2 Citation-Hooks",
+    "steps": [
+      "Pro Beitrag mindestens 1-2 konkrete Zahlen-Aussagen",
+      "Eigene Mini-Studien aus Audit-/Tool-Daten ableiten",
+      "Branchen-Reports zitieren (mit Quelle, Datum, Methodik)",
+      "In Tabellen / Listen / Hervorhebungen verpacken",
+      "Optional: ClaimReview-Schema für besonders harte Aussagen"
+    ],
+    "code_example": "<aside class=\"data-block\">\n  <strong>78% aller Top-1000-Sites</strong> haben Article-Schema implementiert\n  <small>Quelle: <a href=\"...\">Kisemo Audit 2026-05</a> · n=1.000 Domains</small>\n</aside>"
+  },
+  "sources": [
+    {
+      "url": "https://ipullrank.com/the-ultimate-guide-to-ai-search-and-generative-engine-optimization",
+      "title": "iPullRank · GEO Guide (Citation-Hooks)",
+      "publisher": "Mike King (iPullRank)",
+      "summary": "Citation-Hooks als zentrales Mittel für AI-Search-Sichtbarkeit."
+    },
+    {
+      "url": "https://blog.perplexity.ai/blog/why-perplexity-cites",
+      "title": "Perplexity · Why Perplexity cites",
+      "publisher": "Perplexity",
+      "summary": "Perplexity erklärt: konkrete Zahlen + klare Quellen werden bevorzugt zitiert."
+    },
+    {
+      "url": "https://searchengineland.com/generative-engine-optimization-research-440039",
+      "title": "Search Engine Land · GEO research insights",
+      "publisher": "Search Engine Land",
+      "summary": "Forschung zu Zitations-Mustern in AI-Antworten."
+    }
+  ],
+  "audit": {
+    "type": "regex_match",
+    "params": {
+      "patterns": [
+        {
+          "name": "percentage",
+          "regex": "\\b\\d{1,3}\\s*%",
+          "min_count": 2
+        },
+        {
+          "name": "number_with_unit",
+          "regex": "\\b\\d+(?:\\.\\d+)?\\s*(?:Mio|Mrd|Tsd|€|EUR|\\$)",
+          "min_count": 1
+        },
+        {
+          "name": "studie_or_quelle",
+          "regex": "(Studie|Quelle|Source|Report|Untersuchung)",
+          "min_count": 1
+        }
+      ]
+    },
+    "passed_when": "Mindestens 2 Prozent-Aussagen UND 1 Zahl mit Einheit UND 1 Quellen-Verweis auf der Page"
+  },
+  "score_contribution": 7,
+  "action_for_client": {
+    "title": "Citation-Hooks in jedem Beitrag",
+    "difficulty": "medium",
+    "time_estimate": "20-30 Min pro Beitrag",
+    "impact_score": 7,
+    "steps": [
+      "Eigene Audit-/Tool-Daten als Citation-Hooks aufbereiten",
+      "Branchen-Reports zitieren mit Quelle + Datum",
+      "Pro Beitrag mindestens 1-2 konkrete Zahlen-Aussagen",
+      "Hervorgehoben darstellen (Box, Tabelle, Hervorhebung)"
+    ],
+    "external_guide_url": "https://kisemo.com/knowledge/citation-hooks"
+  },
+  "last_updated": "2026-05-30",
+  "version": 1,
+  "score_history": [
+    {
+      "month": "2026-05",
+      "score_contribution": 7,
+      "status": "experimentell",
+      "effectiveness": "high",
+      "reason": "Initial-Snapshot beim Launch von kisemo-content v1.0 (migriert aus 420sge.com)",
+      "adoption": 0.12
+    }
+  ]
+}

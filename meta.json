@@ -1,0 +1,32 @@
+{
+  "version": "1.0.0",
+  "last_update": "2026-05-30",
+  "source": "Migriert aus 420sge.com v1 + Georgio-Wissensbasis",
+  "operator": "Lembke & Tegtmeier GbR",
+  "brand": "Kisemo",
+  "license": {
+    "content": "CC BY 4.0",
+    "tooling": "MIT"
+  },
+  "counts": {
+    "parameters_live": 12,
+    "parameters_candidates": 0,
+    "parameters_archived": 0,
+    "news_items": 0,
+    "blog_posts": 1,
+    "studies": 0,
+    "industries": 0
+  },
+  "score_constraint": {
+    "sum_must_equal": 100,
+    "current_sum": 100
+  },
+  "categories": [
+    {"id": "crawler",     "label": "01 · Crawler",     "description": "Crawl-Erlaubnis & -Steuerung"},
+    {"id": "markup",      "label": "02 · Markup",      "description": "Strukturierte Daten-Signale"},
+    {"id": "content",     "label": "03 · Content",     "description": "Form & Lesbarkeit für LLMs"},
+    {"id": "authority",   "label": "04 · Authority",   "description": "Entity- & Vertrauens-Signale"},
+    {"id": "citation",    "label": "05 · Citation",    "description": "Wiedererkennbarkeit als Quelle"},
+    {"id": "adversarial", "label": "06 · Adversarial", "description": "Forschungs-Setups (Beobachtung)"}
+  ]
+}

@@ -1,0 +1,90 @@
+{
+  "id": "author-entity",
+  "category": "authority",
+  "name": "Author-Entity (verlinkte Person)",
+  "status": "etabliert",
+  "effectiveness": "high",
+  "adoption": 0.22,
+  "adoption_label": "vor allem in Fach-Publikationen verbreitet",
+  "description": "Autor als verknüpfte Person-Entity im Schema mit Bio, Foto, Credentials und sameAs-Links zu Wikidata/LinkedIn. Massiv wirksam bei YMYL-Themen (Your Money Your Life).",
+  "long_description": "Statt 'Author: Jane Doe' als String, ein vollständiges Person-Schema mit @id, jobTitle, sameAs (LinkedIn, Wikidata, ORCID), Bio, Foto. LLMs nutzen Author-Entities für E-E-A-T-Bewertung — bei medizinischen, juristischen, finanziellen Themen quasi Pflicht. Der Author muss eine eigene Author-Page haben (knappe Bio, Liste der Beiträge), die wiederum als Person-Schema strukturiert ist.",
+  "implementation": {
+    "difficulty": "medium",
+    "time_estimate": "4-8h initial",
+    "steps": [
+      "Author-Page pro Autor anlegen mit Bio, Foto, Credentials, sameAs-Links",
+      "Person-Schema mit @id, name, jobTitle, knowsAbout, sameAs",
+      "Author im Article-Schema als verlinktes Person-Objekt (@id-Referenz)",
+      "LinkedIn-, ORCID-, Wikidata-Profile pflegen — sameAs konsistent",
+      "Optional: Author-Bio direkt unter Article sichtbar"
+    ],
+    "code_example": "{\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"Person\",\n  \"@id\": \"https://example.com/team/jane-doe#person\",\n  \"name\": \"Jane Doe\",\n  \"jobTitle\": \"Senior GEO-Beraterin\",\n  \"image\": \"https://example.com/team/jane.jpg\",\n  \"knowsAbout\": [\"GEO\", \"SEO\", \"Schema.org\"],\n  \"sameAs\": [\n    \"https://www.linkedin.com/in/janedoe/\",\n    \"https://www.wikidata.org/wiki/Q12345\",\n    \"https://orcid.org/0000-0000-0000-0000\"\n  ]\n}"
+  },
+  "sources": [
+    {
+      "url": "https://developers.google.com/search/docs/appearance/structured-data/article#author",
+      "title": "Google · Author markup guidance",
+      "publisher": "Google",
+      "summary": "Offizielle Empfehlung Author als Person-Entity zu strukturieren statt als String."
+    },
+    {
+      "url": "https://developers.google.com/search/blog/2019/09/about-author-markup",
+      "title": "Google · About author markup",
+      "publisher": "Google",
+      "date": "2019-09",
+      "summary": "Detaillierte Guidance zu Author-Markup für E-A-T."
+    },
+    {
+      "url": "https://www.searchenginejournal.com/google-eeat-authority/482427/",
+      "title": "Search Engine Journal · E-E-A-T & Author Authority",
+      "publisher": "Search Engine Journal",
+      "summary": "Wie Author-Signale in E-E-A-T einfließen."
+    }
+  ],
+  "audit": {
+    "type": "json_ld",
+    "params": {
+      "expected_types": [
+        "Person"
+      ],
+      "required_properties": [
+        "name",
+        "url"
+      ],
+      "recommended_properties": [
+        "jobTitle",
+        "image",
+        "sameAs",
+        "knowsAbout"
+      ],
+      "check_author_in_article": true
+    },
+    "passed_when": "Article hat Author als Person-Entity mit url und mindestens 1 sameAs-Link"
+  },
+  "score_contribution": 8,
+  "action_for_client": {
+    "title": "Author-Entities mit sameAs-Links pflegen",
+    "difficulty": "medium",
+    "time_estimate": "4-8h initial",
+    "impact_score": 8,
+    "steps": [
+      "Author-Page pro Autor (Bio + Foto + Credentials)",
+      "Person-Schema mit sameAs zu LinkedIn/Wikidata/ORCID",
+      "Article-Schema verlinkt Author via @id-Referenz",
+      "Externe Profile pflegen (LinkedIn-Vita aktuell halten)"
+    ],
+    "external_guide_url": "https://kisemo.com/knowledge/author-entity"
+  },
+  "last_updated": "2026-05-30",
+  "version": 1,
+  "score_history": [
+    {
+      "month": "2026-05",
+      "score_contribution": 8,
+      "status": "etabliert",
+      "effectiveness": "high",
+      "reason": "Initial-Snapshot beim Launch von kisemo-content v1.0 (migriert aus 420sge.com)",
+      "adoption": 0.22
+    }
+  ]
+}

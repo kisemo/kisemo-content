@@ -1,0 +1,81 @@
+{
+  "id": "tldr-block",
+  "category": "content",
+  "name": "TL;DR-Block",
+  "status": "experimentell",
+  "effectiveness": "medium",
+  "adoption": 0.08,
+  "adoption_label": "wenig verbreitet, Wirkung vermutet",
+  "description": "200-280-Zeichen-Zusammenfassung ganz oben unter der H1. Hypothese: LLMs greifen diesen Block bevorzugt für wörtliche Zitate auf.",
+  "long_description": "Die Idee: Erster Absatz nach der H1 ist eine eigenständig zitierbare Zusammenfassung (200-280 Zeichen). LLMs scannen Anfang einer Page intensiver, der TL;DR-Block ist als Antwort-Kandidat optimiert. Aktuell ist die Wirkung noch nicht hart vermessen — aber niedriger Implementations-Aufwand bei hohem potenziellen Upside.",
+  "implementation": {
+    "difficulty": "trivial",
+    "time_estimate": "10 Min pro Page",
+    "steps": [
+      "Pro Authority-Page eine 200-280-Zeichen-Zusammenfassung verfassen",
+      "Direkt unter H1 als erster Absatz platzieren",
+      "Optional: visuell hervorheben (Lead-Paragraph-Stil)",
+      "Inhaltlich eigenständig zitierfähig — KEINE Marketing-Phrasen"
+    ],
+    "code_example": "<h1>Was ist GEO?</h1>\n<p class=\"lead\">\n  Generative Engine Optimization (GEO) ist die Disziplin,\n  Web-Inhalte so zu strukturieren, dass sie von ChatGPT, Claude,\n  Perplexity und Google AI Overviews zitiert werden — über klare\n  Crawler-Erlaubnis, strukturierte Daten und Authority-Signale.\n</p>"
+  },
+  "sources": [
+    {
+      "url": "https://ipullrank.com/the-ultimate-guide-to-ai-search-and-generative-engine-optimization",
+      "title": "iPullRank · Ultimate Guide to AI Search & GEO",
+      "publisher": "Mike King (iPullRank)",
+      "summary": "TL;DR-Blocks als Empfehlung für LLM-zitierfähige Inhalte."
+    },
+    {
+      "url": "https://blog.perplexity.ai/blog/why-perplexity-cites",
+      "title": "Perplexity · Why Perplexity cites",
+      "publisher": "Perplexity",
+      "summary": "Perplexity erklärt, wie Citation-Auswahl funktioniert — kurze klare Aussagen bevorzugt."
+    },
+    {
+      "url": "https://searchengineland.com/generative-engine-optimization-research-440039",
+      "title": "Search Engine Land · GEO research insights",
+      "publisher": "Search Engine Land",
+      "summary": "Forschung zu Format-Präferenzen von generativen Engines."
+    }
+  ],
+  "audit": {
+    "type": "regex_match",
+    "params": {
+      "patterns": [
+        {
+          "name": "first_paragraph_after_h1",
+          "regex": "<h1[^>]*>.*?</h1>\\s*<p[^>]*>([^<]{150,400})</p>",
+          "required": true
+        }
+      ]
+    },
+    "passed_when": "Erster Absatz nach H1 ist 150-400 Zeichen lang (Heuristik für TL;DR)"
+  },
+  "score_contribution": 2,
+  "action_for_client": {
+    "title": "TL;DR-Block auf Top-Pages einbauen",
+    "difficulty": "trivial",
+    "time_estimate": "10-15 Min pro Page",
+    "impact_score": 2,
+    "steps": [
+      "Top-5 Authority-Pages identifizieren",
+      "Pro Page 200-280-Zeichen-Zusammenfassung schreiben",
+      "Direkt unter H1 platzieren (kein Werbe-Sprech)",
+      "Visuell als Lead-Paragraph hervorheben"
+    ],
+    "external_guide_url": "https://kisemo.com/knowledge/tldr-block"
+  },
+  "last_updated": "2026-05-30",
+  "version": 1,
+  "score_history": [
+    {
+      "month": "2026-05",
+      "score_contribution": 2,
+      "status": "experimentell",
+      "effectiveness": "medium",
+      "reason": "Initial-Snapshot beim Launch von kisemo-content v1.0 (migriert aus 420sge.com)",
+      "adoption": 0.08
+    }
+  ]
+}

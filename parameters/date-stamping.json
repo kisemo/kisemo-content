@@ -1,0 +1,93 @@
+{
+  "id": "date-stamping",
+  "category": "markup",
+  "name": "Date-Stamping (datePublished + dateModified)",
+  "status": "etabliert",
+  "effectiveness": "high",
+  "adoption": 0.54,
+  "adoption_label": "weit verbreitet, aber oft nur halbe Implementierung",
+  "description": "datePublished + dateModified als sichtbares Element UND im Schema. Recency-Signal — Perplexity priorisiert frische Quellen sichtbar.",
+  "long_description": "LLMs (besonders Perplexity und Google AIO) priorisieren frische Quellen für aktuelle Fragen. Date-Stamping muss an drei Stellen konsistent sein: (1) sichtbar im HTML als <time>-Element, (2) im JSON-LD als datePublished + dateModified, (3) im HTTP Last-Modified-Header. Häufiger Fehler: nur Schema, kein sichtbares Datum — oder umgekehrt.",
+  "implementation": {
+    "difficulty": "easy",
+    "time_estimate": "1h template-Update",
+    "steps": [
+      "<time datetime='ISO-Date'>Lesbares Datum</time> sichtbar im HTML",
+      "datePublished + dateModified im Article-Schema",
+      "Last-Modified-HTTP-Header durch Server/CMS",
+      "Bei Content-Updates dateModified aktualisieren (nicht nur visuell)"
+    ],
+    "code_example": "<article>\n  <h1>Mein Beitrag</h1>\n  <p class=\"meta\">\n    Veröffentlicht <time datetime=\"2026-05-30\">30. Mai 2026</time>\n    · Aktualisiert <time datetime=\"2026-05-30\">30. Mai 2026</time>\n  </p>\n  ...\n</article>"
+  },
+  "sources": [
+    {
+      "url": "https://developers.google.com/search/blog/2019/05/help-google-find-best-date-for-your-page",
+      "title": "Google · Help Google find the best date for your page",
+      "publisher": "Google",
+      "date": "2019-05",
+      "summary": "Offizielle Empfehlungen für sichtbares Datum + Schema + Header-Konsistenz."
+    },
+    {
+      "url": "https://blog.perplexity.ai/blog/why-perplexity-cites",
+      "title": "Perplexity · Why Perplexity cites",
+      "publisher": "Perplexity",
+      "summary": "Perplexity bestätigt Frische als Citation-Faktor."
+    },
+    {
+      "url": "https://moz.com/blog/dates-and-rankings",
+      "title": "Moz · Wie Datums-Signale Rankings beeinflussen",
+      "publisher": "Moz",
+      "summary": "Studien zu Auswirkungen von Datums-Konsistenz auf Sichtbarkeit."
+    }
+  ],
+  "audit": {
+    "type": "regex_match",
+    "params": {
+      "patterns": [
+        {
+          "name": "html_time_tag",
+          "regex": "<time[^>]*datetime=\"\\d{4}-\\d{2}-\\d{2}",
+          "required": true
+        },
+        {
+          "name": "json_ld_published",
+          "regex": "\"datePublished\"\\s*:\\s*\"\\d{4}-\\d{2}-\\d{2}",
+          "required": true
+        },
+        {
+          "name": "json_ld_modified",
+          "regex": "\"dateModified\"\\s*:\\s*\"\\d{4}-\\d{2}-\\d{2}",
+          "required": false
+        }
+      ],
+      "check_freshness_days": 365
+    },
+    "passed_when": "html_time_tag + json_ld_published vorhanden, Datum < 365 Tage alt"
+  },
+  "score_contribution": 7,
+  "action_for_client": {
+    "title": "Date-Stamping konsistent ausspielen",
+    "difficulty": "easy",
+    "time_estimate": "1h Template-Update",
+    "impact_score": 7,
+    "steps": [
+      "Template prüfen: gibt es ein sichtbares <time>-Element?",
+      "Schema-JSON-LD um datePublished + dateModified ergänzen",
+      "Bei Content-Updates dateModified aktualisieren",
+      "Alte stale-Pages (>12 Mon) inhaltlich refreshen"
+    ],
+    "external_guide_url": "https://kisemo.com/knowledge/date-stamping"
+  },
+  "last_updated": "2026-05-30",
+  "version": 1,
+  "score_history": [
+    {
+      "month": "2026-05",
+      "score_contribution": 7,
+      "status": "etabliert",
+      "effectiveness": "high",
+      "reason": "Initial-Snapshot beim Launch von kisemo-content v1.0 (migriert aus 420sge.com)",
+      "adoption": 0.54
+    }
+  ]
+}
