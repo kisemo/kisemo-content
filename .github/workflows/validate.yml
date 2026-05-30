@@ -12,84 +12,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Setup Node
-        uses: actions/setup-node@v4
+      - uses: actions/setup-python@v5
         with:
-          node-version: "20"
+          python-version: "3.11"
 
-      - name: Install ajv-cli
-        run: npm install -g ajv-cli ajv-formats
-
-      - name: Validate parameters
-        run: |
-          ajv validate \
-            -s schemas/parameter.schema.json \
-            -d "parameters/*.json" \
-            --strict=false --all-errors -c ajv-formats
-
-      - name: Check score-contribution sum = 100 + history consistency
-        run: |
-          python3 <<'EOF'
-          import json, glob, sys
-          total = 0
-          errors = []
-          for f in glob.glob("parameters/*.json"):
-              with open(f) as fp:
-                  d = json.load(fp)
-              if d.get("archived"):
-                  continue
-              total += d.get("score_contribution", 0)
-              hist = d.get("score_history", [])
-              if not hist:
-                  errors.append(f"{f}: score_history fehlt")
-                  continue
-              # Letzter Eintrag muss zum aktuellen score_contribution passen
-              last = hist[-1]
-              if last["score_contribution"] != d["score_contribution"]:
-                  errors.append(
-                      f"{f}: aktuelles score_contribution={d['score_contribution']} "
-                      f"!= letzter history-Eintrag {last['score_contribution']} (month={last['month']})"
-                  )
-              # Keine Doppel-Monate
-              months = [e["month"] for e in hist]
-              if len(months) != len(set(months)):
-                  errors.append(f"{f}: doppelte Monats-Einträge in score_history")
-              # Monate aufsteigend
-              if months != sorted(months):
-                  errors.append(f"{f}: score_history nicht chronologisch")
-          if total != 100:
-              errors.append(f"Score-Summe = {total}, soll 100")
-          if errors:
-              for e in errors:
-                  print(f"  ❌ {e}")
-              sys.exit(1)
-          print(f"  ✓ Score-Summe = 100")
-          print(f"  ✓ Alle score_history konsistent")
-          EOF
-
-      - name: Validate news files exist with correct naming
-        run: |
-          for f in news/*.json; do
-            [ -f "$f" ] || continue
-            if ! echo "$f" | grep -qE 'news/[0-9]{4}-[0-9]{2}-[0-9]{2}-'; then
-              echo "ERROR: News file $f does not match YYYY-MM-DD-<slug>.json"
-              exit 1
-            fi
-          done
-
-      - name: Validate blog files exist with frontmatter
-        run: |
-          for f in blog/*.md; do
-            [ -f "$f" ] || continue
-            head -1 "$f" | grep -q '^---' || { echo "ERROR: $f missing frontmatter"; exit 1; }
-          done
-
-      - name: Update meta.json counts
-        if: github.event_name == 'push'
-        run: |
-          PARAM_COUNT=$(ls parameters/*.json 2>/dev/null | wc -l)
-          CAND_COUNT=$(ls parameters/_candidates/*.json 2>/dev/null | wc -l || echo 0)
-          ARCH_COUNT=$(ls parameters/_archive/*.json 2>/dev/null | wc -l || echo 0)
-          NEWS_COUNT=$(ls news/*.json 2>/dev/null | wc -l || echo 0)
-          BLOG_COUNT=$(ls blog/*.md 2>/dev/null | wc -l || echo 0)
-          echo "parameters=$PARAM_COUNT candidates=$CAND_COUNT archived=$ARCH_COUNT news=$NEWS_COUNT blog=$BLOG_COUNT"
+      - name: Validate content
+        run: python3 scripts/validate.py
