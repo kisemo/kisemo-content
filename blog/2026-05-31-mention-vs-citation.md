@@ -2,7 +2,7 @@
 title: "Mention vs. Citation — der Unterschied, der dein AI-Sichtbarkeits-Tracking entscheidet"
 date: 2026-05-31
 author: Lembke & Tegtmeier GbR
-category: methodology
+category: Methodik
 tags: [mentions, citations, tracking, brand-visibility, geo-metrics]
 related_parameters: [citation-hooks]
 sources:
@@ -23,9 +23,6 @@ sources:
     publisher: Semrush
     date: 2026-02
 ---
-
-# Mention vs. Citation — der Unterschied, der dein AI-Sichtbarkeits-Tracking entscheidet
-
 Wer von „AI-Sichtbarkeit" redet, meint meistens **Mentions** — die nackte Erwähnung des Markennamens in der LLM-Antwort. Das ist die halbe Wahrheit. Die andere Hälfte sind **Citations** — die verlinkten Quellen, aus denen das LLM die Antwort konstruiert. Beides zu mischen ist der häufigste Fehler im GEO-Tracking 2026.
 
 ## TL;DR

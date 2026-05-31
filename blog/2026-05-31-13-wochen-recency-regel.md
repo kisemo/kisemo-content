@@ -2,7 +2,7 @@
 title: "Die 13-Wochen-Regel — warum Recency 2026 wichtiger ist als jedes Schema-Markup"
 date: 2026-05-31
 author: Lembke & Tegtmeier GbR
-category: methodology
+category: Methodik
 tags: [recency, content-freshness, geo, llm-citations, refresh-strategy]
 related_parameters: [date-stamping]
 sources:
@@ -35,9 +35,6 @@ sources:
     publisher: Ahrefs
     date: 2026-02
 ---
-
-# Die 13-Wochen-Regel — warum Recency 2026 wichtiger ist als jedes Schema-Markup
-
 Die GEO-Branche hat einen neuen Stresstest. Drei voneinander unabhängige Forschungs-Cluster haben dieselbe Zahl gemessen: **50 % aller URLs, die in AI-Antworten zitiert werden, sind jünger als 13 Wochen.** Das verschiebt die strategische Balance — und macht die meisten klassischen GEO-Audits unvollständig.
 
 ## TL;DR

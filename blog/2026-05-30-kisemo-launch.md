@@ -2,7 +2,7 @@
 title: "Kisemo Content geht live — 12 Parameter, transparent verifiziert"
 date: 2026-05-30
 author: Lembke & Tegtmeier GbR
-category: meta
+category: Meta
 tags: [launch, geo, parameter, methodologie]
 related_parameters: []
 sources:
@@ -11,9 +11,6 @@ sources:
   - url: https://kisemo.com
     title: Kisemo (neue Marken-Heimat)
 ---
-
-# Kisemo Content geht live — 12 Parameter, transparent verifiziert
-
 Mit diesem Beitrag startet **kisemo.com/blog** als zentrale Wissens- und Beobachtungsstelle für Generative Engine Optimization (GEO). Was vorher als Observatory unter `420sge.com` separat lief, ist ab heute Teil der Marke Kisemo — eines Angebots der **Lembke & Tegtmeier GbR**.
 
 ## Warum die Zusammenführung

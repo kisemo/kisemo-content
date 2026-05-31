@@ -2,7 +2,7 @@
 title: "Welche LLMs nutzen die Deutschen 2026 — und welche solltest du trotzdem tracken"
 date: 2026-05-31
 author: Lembke & Tegtmeier GbR
-category: market
+category: Markt
 tags: [llm, marktanteile, deutschland, chatgpt, gemini, claude, perplexity, copilot]
 related_parameters: []
 sources:
@@ -23,9 +23,6 @@ sources:
     publisher: Similarweb
     date: 2026-04
 ---
-
-# Welche LLMs nutzen die Deutschen 2026 — und welche solltest du trotzdem tracken
-
 Wer GEO-Sichtbarkeit messen will, fragt zuerst: **welche Sprachmodelle nutzen meine Kunden überhaupt?** Die Antwort für den deutschen Markt ist gleichzeitig eindeutig und tückisch — und genau dieser Spagat entscheidet, gegen welche Surfaces du deine Marke trackst.
 
 ## TL;DR
