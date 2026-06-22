@@ -1,5 +1,6 @@
 ---
 title: "Die Maschinen-Mehrheit ist da — 57,5 % allen Web-Traffics sind 2026 keine Menschen mehr"
+description: "Cloudflare: 57,5 % aller Web-Requests sind Bots, 42,5 % Menschen. Was diese erstmals erreichte Maschinen-Mehrheit für deine Sichtbarkeit ändert."
 date: 2026-06-22
 author: Lembke & Tegtmeier GbR
 category: Markt

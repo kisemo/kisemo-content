@@ -1,5 +1,6 @@
 ---
 title: "Dark Opportunity Pattern — warum Google-Top-10-Pages bei ChatGPT trotzdem nicht zitiert werden"
+description: "Neue Studie: Nur unter 20 % aller AI-Zitate stammen aus Google-Top-10-Pages. Warum — und wie du mit Atomic Content Units zurück in die Antwort kommst."
 date: 2026-06-15
 author: Lembke & Tegtmeier GbR
 category: Analyse
